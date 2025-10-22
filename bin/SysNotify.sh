@@ -5,8 +5,8 @@ readonly ROOTPATH
 
 readonly SCRIPTS_PATH="$ROOTPATH/scripts"
 
-readonly TO="whitecat.system@gmail.com"
-readonly HOSTNAME="home-desktop"
+readonly TO="mymail@gmail.com"
+readonly HOSTNAME="myhostname"
 
 . "$SCRIPTS_PATH/logger"
 . "$SCRIPTS_PATH/display"
