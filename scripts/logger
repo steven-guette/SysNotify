@@ -1,0 +1,29 @@
+readonly LOG_PATH="$ROOTPATH/log"
+readonly LOG_FILENAME="$(basename "${BASH_SOURCE[1]%.*}").log"
+
+readonly LOG_FILEPATH="$LOG_PATH/$LOG_FILENAME"
+readonly LOG_FALLBACK_FILEPATH="$HOME/SysNotify.log"
+
+if [ ! -d "$LOG_PATH" ];then
+	mkdir -p "$LOG_PATH" || {
+		write_log "Une erreur s'est produite lors de la création du répertoire $LOG_PATH" "$LOG_FALLBACK_FILEPATH"
+		exit 0
+	}
+	chmod 700 "$LOG_PATH"
+elif [ ! -w "$LOG_PATH" ]; then
+	write_log "Les droits du répertoire $LOG_PATH ne permettent pas l'accès en écriture :\n$(ls -d "$LOG_PATH")" "$LOG_FALLBACK_FILEPATH"
+    exit 0
+fi
+
+[ -f "$LOG_FILEPATH" ] || {
+	touch "$LOG_FILEPATH" && chmod 600 "$LOG_FILEPATH"
+}
+
+write_log() {
+	local -r message="$1"
+	local -r file_path="${2:-$LOG_FILEPATH}"
+	local -r current_date="$(date +'%d-%m-%Y ~ %H:%M')"
+
+	echo -e "========== $current_date ==========\n$message\n" >> "$file_path"
+}
+

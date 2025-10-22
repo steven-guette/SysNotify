@@ -1,0 +1,17 @@
+declare -rA ANSI_COLORS_ID=(["err"]=196 ["valid"]=82 ["warn"]=208 ["infos"]=51)
+
+readonly ANSI_START="\e[38;5;"
+readonly ANSI_END="\e[0m"
+
+display_error()		{ colorize "err" "$1"; }
+display_alert()		{ colorize "warn" "$1"; }
+display_infos()		{ colorize "infos" "$1"; }
+display_success()	{ colorize "valid" "$1"; }
+
+colorize() {
+	local -r msg_type="$1"
+	local -r message="$2"
+
+	local -r color_id="${ANSI_COLORS_ID[$msg_type]}"
+	[ -n "$color_id" ] && echo -e "${ANSI_START}${color_id}m${message}${ANSI_END}" || echo "$message"
+}
